@@ -121,3 +121,16 @@ test('reste active quand l’agent travaille dans un sous-dossier', () => {
 	write('src/a.js', '// nouveau\n')
 	assert.match(gate('git add . && git commit -m x', join(root, 'src')), /a changé/)
 })
+
+test('ignore les fins de ligne converties par git sous Windows', () => {
+	git('config', 'core.autocrlf', 'true')
+	git('switch', '-qc', 'feat/x')
+	write('src/a.js', '// branche\n')
+	git('commit', '-qam', 'branche')
+	git('switch', '-q', 'main')
+	git('switch', '-q', 'feat/x')
+	assert.match(readFileSync(join(root, 'src/a.js'), 'utf8'), /\r\n/)
+	assert.equal(verify(), 0)
+	git('switch', '-q', 'main')
+	assert.equal(gate('git merge feat/x'), null)
+})

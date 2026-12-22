@@ -41,10 +41,15 @@ function isCodePath(config, path) {
 	return config.codeExtensions.some((ext) => path.endsWith(ext))
 }
 
+/** Git peut convertir les fins de ligne (Windows) : CRLF et LF donnent la même empreinte. */
+function normalizeEol(content) {
+	return Buffer.from(content.toString('latin1').replaceAll('\r\n', '\n'), 'latin1')
+}
+
 function digest(entries) {
 	const hash = createHash('sha256')
 	for (const { path, content } of entries.sort((a, b) => (a.path < b.path ? -1 : 1))) {
-		hash.update(path).update('\0').update(content).update('\0')
+		hash.update(path).update('\0').update(normalizeEol(content)).update('\0')
 	}
 	return hash.digest('hex')
 }
