@@ -1,0 +1,8 @@
+{
+  "codeDirs": ["src", "hooks", "scripts", "worker", "test"],
+  "codeFiles": ["package.json", "garde-fous.config.json"],
+  "codeExtensions": [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".json"],
+  "integrationBranches": ["main", "master"],
+  "checks": ["node --test"],
+  "expensivePaths": []
+}

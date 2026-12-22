@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/outils/garde-fous/hooks/porte-commit.mjs"],
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
